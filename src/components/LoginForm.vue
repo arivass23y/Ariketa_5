@@ -17,12 +17,14 @@ function handleSubmit() {
 
 <template>
     <form @submit.prevent="handleSubmit">
-        <label for="izena">Izena:</label>
-        <input id="izena" v-model="formData.izena" type="text" />
-
-        <label for="pasahitza">Pasahitza:</label>
-        <input id="pasahitza" v-model="formData.pasahitza" type="password" />
-
+        <div>
+            <label for="izena">Izena:</label>
+            <input id="izena" v-model="formData.izena" type="text" />
+        </div>
+        <div>
+            <label for="pasahitza">Pasahitza:</label>
+            <input id="pasahitza" v-model="formData.pasahitza" type="password" />
+        </div>
         <button type="submit" :disabled="!isFormValid">Bidali</button>
     </form>
 </template>
@@ -31,5 +33,9 @@ function handleSubmit() {
 button:disabled {
     background-color: lightgray;
     cursor: not-allowed;
+}
+
+form div {
+    margin-bottom: 30px;
 }
 </style>
